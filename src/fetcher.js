@@ -2,30 +2,6 @@
 
 const DEFAULT_TIMEOUT = 1_000
 
-export function head(url, options) {
-    return request("HEAD", url, undefined, options)
-}
-
-export function get(url, options) {
-    return request("GET", url, undefined, options)
-}
-
-export function post(url, data, options) {
-    return request("POST", url, data, options)
-}
-
-export function put(url, data, options) {
-    return request("PUT", url, data, options)
-}
-
-export function patch(url, data, options) {
-    return request("PATCH", url, data, options)
-}
-
-export function del(url, options) {
-    return request("DELETE", url, undefined, options)
-}
-
 /** Query parameters go in options.params and timeout is in milliseconds. */
 export async function request(method, url, data, options = {}, defaults = {}) {
     try {

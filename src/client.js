@@ -2,13 +2,13 @@
 
 import { request } from "./fetcher.js"
 
-/** Reuse a base URL and request defaults across calls. */
+/** Use full URLs or supply a base URL and request defaults. */
 export class JsonClient {
     #apiRoot
     #defaults
 
     constructor(apiRoot, options = {}) {
-        this.#apiRoot = apiRoot.replace(/\/+$/, "")
+        this.#apiRoot = apiRoot?.replace(/\/+$/, "")
         this.#defaults = {
             ...options,
             headers: new Headers(options.headers),
@@ -41,8 +41,10 @@ export class JsonClient {
     }
 
     #request(method, path, data, options) {
-        const resource = path.replace(/^\/+/, "")
-        const url = `${this.#apiRoot}/${resource}`
+        const url =
+            this.#apiRoot === undefined
+                ? path
+                : `${this.#apiRoot}/${path.replace(/^\/+/, "")}`
         return request(method, url, data, options, this.#defaults)
     }
 }
