@@ -20,7 +20,16 @@ jobs:
             - name: Set the release version
               if: github.ref_type == 'tag'
               run: npm pkg set version="$GITHUB_REF_NAME"
-            - run: npm test
+
+            - name: Test with coverage
+              shell: bash
+              run: |
+                  echo '### Tests and coverage' >> "$GITHUB_STEP_SUMMARY"
+                  echo '```' >> "$GITHUB_STEP_SUMMARY"
+                  npm test --silent -- --experimental-test-coverage --test-coverage-include='src/**/*.js' \
+                      | tee -a "$GITHUB_STEP_SUMMARY"
+                  echo '```' >> "$GITHUB_STEP_SUMMARY"
+
             - run: npm pack
 
             - uses: actions/upload-artifact@v7
