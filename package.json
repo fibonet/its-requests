@@ -8,7 +8,8 @@
         "src"
     ],
     "scripts": {
-        "test": "node --test"
+        "test": "node --test",
+        "coverage:html": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-include='src/**/*.js' --test-reporter=lcov --test-reporter-destination=coverage/lcov.info && python3 scripts/coverage-html.py"
     },
     "repository": {
         "type": "git",
