@@ -9,7 +9,34 @@ Python’s Requests library.
 
 Because fetching JSON shouldn't require a spiritual journey.
 
-The first npm release is in the works.
+## Usage
+
+Make a one-off request with a full URL.
+
+```js
+import requests from "its-requests"
+
+const { data, error } = await requests.get("https://api.example.com/users", {
+    params: { page: 2 },
+})
+
+if (error) console.error(error)
+else console.log(data)
+```
+
+Reuse a base URL and headers with `JsonClient`.
+
+```js
+import { JsonClient } from "its-requests"
+
+const api = new JsonClient("https://api.example.com", {
+    headers: { Authorization: "Bearer token" },
+})
+
+const { data, error } = await api.post("users", { name: "Ada" })
+```
+
+Requests resolve to `{ data, error }`. On success, `error` is undefined. On an HTTP or network failure, `data` is undefined and `error` is a message. Programming errors such as invalid URLs or unserializable data reject the promise.
 
 ## License
 
