@@ -84,6 +84,8 @@ jobs:
         needs: build
         if: github.ref_type == 'tag' && github.event.created
         runs-on: ubuntu-latest
+        env:
+            NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         permissions:
             id-token: write
         steps:
@@ -91,6 +93,7 @@ jobs:
               with:
                   node-version: 24
                   package-manager-cache: false
+                  registry-url: https://registry.npmjs.org
             - uses: actions/download-artifact@v8
               with:
                   name: package
