@@ -1,0 +1,30 @@
+{
+    "name": "rest-in-peace",
+    "version": "0.0.0",
+    "description": "A zen REST client for JavaScript. Because fetching JSON shouldn't require a spiritual journey.",
+    "type": "module",
+    "exports": "./src/index.js",
+    "files": [
+        "src"
+    ],
+    "scripts": {
+        "test": "node --test"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fibonet/rest-in-peace.git"
+    },
+    "keywords": [
+        "rest",
+        "http",
+        "fetch",
+        "json",
+        "zen"
+    ],
+    "author": "Florin Ciurcanu",
+    "license": "MPL-2.0",
+    "bugs": {
+        "url": "https://github.com/fibonet/rest-in-peace/issues"
+    },
+    "homepage": "https://github.com/fibonet/rest-in-peace#readme"
+}
