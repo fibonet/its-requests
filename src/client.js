@@ -9,10 +9,24 @@ export class JsonClient {
 
     constructor(apiRoot, { headers } = {}) {
         this.#apiRoot = apiRoot.replace(/\/\/*$/, "");
-        this.#headers = new Headers(headers);
-        if (!this.#headers.has("accept")) {
-            this.#headers.set("Accept", "application/json");
+        const withContentType = new Headers(headers);
+        if (!withContentType.has("accept")) {
+            withContentType.set("Accept", "application/json");
         }
+        if (!withContentType.has("content-type")) {
+            withContentType.set("Content-Type", "application/json");
+        }
+
+        const withoutContentType = new Headers(withContentType);
+        withoutContentType.delete("Content-Type");
+        this.#headers = {
+            GET: withoutContentType,
+            HEAD: withoutContentType,
+            POST: withContentType,
+            PUT: withContentType,
+            PATCH: withContentType,
+            DELETE: withContentType,
+        };
     }
 
     head(resource, options) {
@@ -50,15 +64,10 @@ export class JsonClient {
                 url.searchParams.set(key, String(value));
             }
         }
-        const headers = new Headers(this.#headers);
-        const body = JSON.stringify(data);
-        if (body !== undefined && !headers.has("content-type")) {
-            headers.set("Content-Type", "application/json");
-        }
         const request = {
             method,
-            headers,
-            body,
+            headers: this.#headers[method],
+            body: JSON.stringify(data),
             signal: AbortSignal.timeout(DEFAULT_TIMEOUT),
             cache,
         };
