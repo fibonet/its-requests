@@ -18,31 +18,31 @@ export class JsonClient {
         }
     }
 
-    async head(resource, { params, ...options } = {}) {
-        return this.#request("HEAD", resource, undefined, params, options);
+    async head(resource, { params, cache } = {}) {
+        return this.#request({ method: "HEAD", resource, params, cache });
     }
 
-    async get(resource, { params, ...options } = {}) {
-        return this.#request("GET", resource, undefined, params, options);
+    async get(resource, { params, cache } = {}) {
+        return this.#request({ method: "GET", resource, params, cache });
     }
 
-    async post(resource, data, { params, ...options } = {}) {
-        return this.#request("POST", resource, data, params, options);
+    async post(resource, data, { params, cache } = {}) {
+        return this.#request({ method: "POST", resource, data, params, cache });
     }
 
-    async put(resource, data, { params, ...options } = {}) {
-        return this.#request("PUT", resource, data, params, options);
+    async put(resource, data, { params, cache } = {}) {
+        return this.#request({ method: "PUT", resource, data, params, cache });
     }
 
-    async patch(resource, data, { params, ...options } = {}) {
-        return this.#request("PATCH", resource, data, params, options);
+    async patch(resource, data, { params, cache } = {}) {
+        return this.#request({ method: "PATCH", resource, data, params, cache });
     }
 
-    async delete(resource, { params, ...options } = {}) {
-        return this.#request("DELETE", resource, undefined, params, options);
+    async delete(resource, { params, cache } = {}) {
+        return this.#request({ method: "DELETE", resource, params, cache });
     }
 
-    async #request(method, resource, data, params = {}, options = {}) {
+    async #request({ method, resource, data, params, cache }) {
         const result = { data: undefined, error: undefined };
 
         // INFO: build up the request fields
@@ -56,7 +56,7 @@ export class JsonClient {
             method,
             headers: this.#headers,
             signal: AbortSignal.timeout(DEFAULT_TIMEOUT),
-            cache: options.cache,
+            cache,
         };
 
         if (data !== undefined) request.body = JSON.stringify(data);
