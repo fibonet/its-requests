@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict"
 import test from "node:test"
-import requests from "../src/fetcher.js"
+import requests from "its-requests"
 
 test("fetcher sends a one-off request with the supplied URL", async t => {
     t.mock.method(globalThis, "fetch", async (input, options) => {

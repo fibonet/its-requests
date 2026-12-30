@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict"
 import test from "node:test"
-import { JsonClient } from "../src/client.js"
+import { JsonClient } from "its-requests"
 
 test("JsonClient sends a request to its API root with query parameters", async t => {
     const api = new JsonClient("https://example.test/api", {
