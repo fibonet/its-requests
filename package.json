@@ -9,7 +9,8 @@
     "test": "node --test"
   },
   "repository": "github:fibonet/rest-in-peace",
-  "keywords": [],
+  "keywords": ["rest", "http", "fetch", "json", "zen"],
+  "author": "Florin Ciurcanu",
   "license": "MPL-2.0",
   "bugs": {
     "url": "https://github.com/fibonet/rest-in-peace/issues"
