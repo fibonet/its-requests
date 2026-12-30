@@ -3,13 +3,11 @@
 const NO_CONTENT_STATUSES = new Set([204, 205]);
 const DEFAULT_TIMEOUT = 1_000;
 
-/** Send JSON requests relative to a required API root. */
 export class JsonClient {
     #apiRoot;
     #headers;
 
     constructor(apiRoot, { headers } = {}) {
-        if (!apiRoot) throw new TypeError("JsonClient requires an API root");
         this.#apiRoot = apiRoot.replace(/\/\/*$/, "");
         this.#headers = new Headers(headers);
         if (!this.#headers.has("content-type")) {
