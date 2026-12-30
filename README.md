@@ -1,5 +1,7 @@
 # its-requests
 
+[![Line coverage](https://raw.githubusercontent.com/fibonet/its-requests/badges/coverage.svg)](https://github.com/fibonet/its-requests/actions/workflows/publish.yml?query=branch%3Amain)
+
 HTTP requests for humans.
 
 A simple JavaScript client for REST APIs and JSON, inspired by
