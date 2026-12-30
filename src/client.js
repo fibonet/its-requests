@@ -10,39 +10,37 @@ export class JsonClient {
     constructor(apiRoot, { headers } = {}) {
         this.#apiRoot = apiRoot.replace(/\/\/*$/, "");
         this.#headers = new Headers(headers);
-        if (!this.#headers.has("content-type")) {
-            this.#headers.set("Content-Type", "application/json");
-        }
         if (!this.#headers.has("accept")) {
             this.#headers.set("Accept", "application/json");
         }
     }
 
-    async head(resource, { params, cache } = {}) {
-        return this.#request({ method: "HEAD", resource, params, cache });
+    head(resource, options) {
+        return this.#request({ method: "HEAD", resource, options });
     }
 
-    async get(resource, { params, cache } = {}) {
-        return this.#request({ method: "GET", resource, params, cache });
+    get(resource, options) {
+        return this.#request({ method: "GET", resource, options });
     }
 
-    async post(resource, data, { params, cache } = {}) {
-        return this.#request({ method: "POST", resource, data, params, cache });
+    post(resource, data, options) {
+        return this.#request({ method: "POST", resource, data, options });
     }
 
-    async put(resource, data, { params, cache } = {}) {
-        return this.#request({ method: "PUT", resource, data, params, cache });
+    put(resource, data, options) {
+        return this.#request({ method: "PUT", resource, data, options });
     }
 
-    async patch(resource, data, { params, cache } = {}) {
-        return this.#request({ method: "PATCH", resource, data, params, cache });
+    patch(resource, data, options) {
+        return this.#request({ method: "PATCH", resource, data, options });
     }
 
-    async delete(resource, { params, cache } = {}) {
-        return this.#request({ method: "DELETE", resource, params, cache });
+    delete(resource, options) {
+        return this.#request({ method: "DELETE", resource, options });
     }
 
-    async #request({ method, resource, data, params, cache }) {
+    async #request({ method, resource, data, options = {} }) {
+        const { params, cache } = options;
         const result = { data: undefined, error: undefined };
 
         // INFO: build up the request fields
@@ -52,14 +50,18 @@ export class JsonClient {
                 url.searchParams.set(key, String(value));
             }
         }
+        const headers = new Headers(this.#headers);
+        const body = JSON.stringify(data);
+        if (body !== undefined && !headers.has("content-type")) {
+            headers.set("Content-Type", "application/json");
+        }
         const request = {
             method,
-            headers: this.#headers,
+            headers,
+            body,
             signal: AbortSignal.timeout(DEFAULT_TIMEOUT),
             cache,
         };
-
-        if (data !== undefined) request.body = JSON.stringify(data);
 
         let response;
         try {
