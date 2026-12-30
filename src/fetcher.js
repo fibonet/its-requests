@@ -3,18 +3,6 @@
 const NO_CONTENT_STATUSES = new Set([204, 205])
 const DEFAULT_TIMEOUT = 1_000
 
-const withoutContentType = new Headers({ Accept: "application/json" })
-const withContentType = new Headers(withoutContentType)
-withContentType.set("Content-Type", "application/json")
-const DEFAULT_HEADERS = {
-    GET: withoutContentType,
-    HEAD: withoutContentType,
-    POST: withContentType,
-    PUT: withContentType,
-    PATCH: withContentType,
-    DELETE: withContentType,
-}
-
 export default {
     head(url, options) {
         return fetchJson({ method: "HEAD", url, options })
@@ -52,14 +40,11 @@ async function fetchJson({ method, url: input, data, options = {} }) {
         }
     }
 
-    let headers = DEFAULT_HEADERS[method]
-    if (options.headers) {
-        headers = new Headers(options.headers)
-        for (const [name, value] of DEFAULT_HEADERS[method]) {
-            if (!headers.has(name)) headers.set(name, value)
-        }
-        if (method === "GET" || method === "HEAD") headers.delete("Content-Type")
+    const defaultHeaders = { Accept: "application/json" }
+    if (method !== "GET" && method !== "HEAD") {
+        defaultHeaders["Content-Type"] = "application/json"
     }
+    const headers = new Headers({ ...defaultHeaders, ...options.headers })
 
     const request = {
         method,
