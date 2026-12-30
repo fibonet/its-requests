@@ -8,6 +8,7 @@ test("JsonClient sends a request to its API root with query parameters", async t
     const api = new JsonClient("https://example.test/api", {
         headers: { Authorization: "Bearer test" },
     })
+
     t.mock.method(globalThis, "fetch", async (input, options) => {
         assert.equal(input.href, "https://example.test/api/users?page=2")
         assert.equal(options.method, "GET")
@@ -16,7 +17,9 @@ test("JsonClient sends a request to its API root with query parameters", async t
         return Response.json([{ id: 1 }])
     })
 
-    assert.deepEqual(await api.get("users", { params: { page: 2 } }), {
+    const result = await api.get("users", { params: { page: 2 } })
+
+    assert.deepEqual(result, {
         data: [{ id: 1 }],
         error: undefined,
     })

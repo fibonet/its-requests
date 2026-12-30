@@ -12,13 +12,12 @@ test("fetcher sends a one-off request with the supplied URL", async t => {
         return Response.json([{ id: 1 }])
     })
 
-    assert.deepEqual(
-        await requests.get("https://example.test/users", {
-            params: { page: 2 },
-        }),
-        {
-            data: [{ id: 1 }],
-            error: undefined,
-        }
-    )
+    const result = await requests.get("https://example.test/users", {
+        params: { page: 2 },
+    })
+
+    assert.deepEqual(result, {
+        data: [{ id: 1 }],
+        error: undefined,
+    })
 })
