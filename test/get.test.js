@@ -2,7 +2,7 @@
 
 import assert from "node:assert/strict"
 import test from "node:test"
-import { get } from "rest-in-peace"
+import { get } from "its-requests"
 
 test("GET sends the supplied headers and returns parsed JSON", async t => {
     const url = "https://example.test/items"

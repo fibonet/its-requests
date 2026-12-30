@@ -1,6 +1,11 @@
-# rest-in-peace
+# its-requests
 
-A zen REST client for JavaScript. Because fetching JSON shouldn't require a spiritual journey.
+HTTP requests for humans.
+
+A simple JavaScript client for REST APIs and JSON, inspired by
+Python’s Requests library.
+
+Because fetching JSON shouldn't require a spiritual journey.
 
 The first npm release is in the works.
 
