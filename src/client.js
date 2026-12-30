@@ -2,18 +2,11 @@
 
 import { request } from "./fetcher.js"
 
-/** Use full URLs or supply a base URL and request defaults. */
-export class JsonClient {
-    #apiRoot
-    #defaults
+class Requests {
+    #request
 
-    constructor(apiRoot, options = {}) {
-        this.#apiRoot = apiRoot?.replace(/\/+$/, "")
-        this.#defaults = {
-            ...options,
-            headers: new Headers(options.headers),
-            params: { ...options.params },
-        }
+    constructor(send) {
+        this.#request = send
     }
 
     head(path, options) {
@@ -39,12 +32,25 @@ export class JsonClient {
     delete(path, options) {
         return this.#request("DELETE", path, undefined, options)
     }
+}
 
-    async #request(method, path, data, options) {
-        const url =
-            this.#apiRoot === undefined
-                ? path
-                : `${this.#apiRoot}/${path.replace(/^\/+/, "")}`
-        return request(method, url, data, options, this.#defaults)
+export default new Requests(request)
+
+/** Reuse an API root and request defaults across calls. */
+export class JsonClient extends Requests {
+    constructor(apiRoot, options = {}) {
+        if (!apiRoot) throw new TypeError("JsonClient requires an API root")
+
+        const root = apiRoot.replace(/\/+$/, "")
+        const defaults = {
+            ...options,
+            headers: new Headers(options.headers),
+            params: { ...options.params },
+        }
+
+        super(async (method, path, data, overrides) => {
+            const resource = path.replace(/^\/+/, "")
+            return request(method, `${root}/${resource}`, data, overrides, defaults)
+        })
     }
 }
