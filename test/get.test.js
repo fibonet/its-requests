@@ -15,10 +15,12 @@ test("GET sends the supplied headers and returns parsed JSON", async t => {
     assert.deepEqual(await get(url, { headers }), [{ id: 1 }])
 })
 
-test("GET returns undefined for 204 No Content", async t => {
-    t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 204 }))
-    assert.equal(await get("https://example.test/items"), undefined)
-})
+for (const status of [204, 205]) {
+    test(`GET returns undefined for HTTP ${status}`, async t => {
+        t.mock.method(globalThis, "fetch", async () => new Response(null, { status }))
+        assert.equal(await get("https://example.test/items"), undefined)
+    })
+}
 
 test("GET rejects an HTTP error and preserves the response", async t => {
     const response = new Response(null, { status: 404 })
