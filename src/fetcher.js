@@ -6,7 +6,7 @@ const DEFAULT_TIMEOUT = 1_000
  * Request setup errors reject the promise. Fetch and response failures return
  * { data, error }. Query parameters go in options.params and timeout is in ms.
  */
-export async function request(method, url, data, options = {}, defaults = {}) {
+async function request(method, url, data, options = {}, defaults = {}) {
     const { params, ...settings } = mergeOptions(defaults, options)
     const target = requestUrl(url, params)
     const init = requestOptions(method, data, settings)
@@ -65,3 +65,37 @@ async function readResponse(method, response) {
     const data = await response.json()
     return { data, error: undefined }
 }
+
+class Requests {
+    #request
+
+    constructor(send) {
+        this.#request = send
+    }
+
+    head(path, options) {
+        return this.#request("HEAD", path, undefined, options)
+    }
+
+    get(path, options) {
+        return this.#request("GET", path, undefined, options)
+    }
+
+    post(path, data, options) {
+        return this.#request("POST", path, data, options)
+    }
+
+    put(path, data, options) {
+        return this.#request("PUT", path, data, options)
+    }
+
+    patch(path, data, options) {
+        return this.#request("PATCH", path, data, options)
+    }
+
+    delete(path, options) {
+        return this.#request("DELETE", path, undefined, options)
+    }
+}
+
+export default new Requests(request)
