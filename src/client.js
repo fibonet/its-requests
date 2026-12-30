@@ -40,7 +40,7 @@ export class JsonClient {
         return this.#request("DELETE", path, undefined, options)
     }
 
-    #request(method, path, data, options) {
+    async #request(method, path, data, options) {
         const url =
             this.#apiRoot === undefined
                 ? path

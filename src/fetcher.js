@@ -2,13 +2,18 @@
 
 const DEFAULT_TIMEOUT = 1_000
 
-/** Query parameters go in options.params and timeout is in milliseconds. */
+/**
+ * Request setup errors reject the promise. Fetch and response failures return
+ * { data, error }. Query parameters go in options.params and timeout is in ms.
+ */
 export async function request(method, url, data, options = {}, defaults = {}) {
+    const { params, ...settings } = mergeOptions(defaults, options)
+    const target = requestUrl(url, params)
+    const init = requestOptions(method, data, settings)
+    const input = new Request(target, init)
+
     try {
-        const { params, ...settings } = mergeOptions(defaults, options)
-        const target = requestUrl(url, params)
-        const init = requestOptions(method, data, settings)
-        const response = await fetch(target, init)
+        const response = await fetch(input)
         return await readResponse(method, response)
     } catch (error) {
         const message = error?.message || String(error) || "Request failed"
